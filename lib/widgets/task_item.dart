@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import '../models/task.dart';
 import '../providers/todo_provider.dart';
@@ -15,43 +16,43 @@ class TaskItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
+      margin: EdgeInsets.symmetric(horizontal: 4.w),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
         ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            blurRadius: 8.r,
+            offset: Offset(0, 2.h),
           ),
         ],
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16.r),
           onTap: () => _toggleTaskStatus(context),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16.w),
             child: Row(
               children: [
-                // Checkbox
+                                // Checkbox
                 GestureDetector(
                   onTap: () => _toggleTaskStatus(context),
                   child: Container(
-                    width: 24,
-                    height: 24,
+                    width: 24.w,
+                    height: 24.h,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: task.isCompleted
                             ? Theme.of(context).colorScheme.primary
                             : Theme.of(context).colorScheme.outline,
-                        width: 2,
+                        width: 2.w,
                       ),
                       color: task.isCompleted
                           ? Theme.of(context).colorScheme.primary
@@ -60,14 +61,14 @@ class TaskItem extends StatelessWidget {
                     child: task.isCompleted
                         ? Icon(
                             Icons.check,
-                            size: 16,
+                            size: 16.sp,
                             color: Theme.of(context).colorScheme.onPrimary,
                           )
                         : null,
                   ),
                 ),
-
-                const SizedBox(width: 16),
+                
+                SizedBox(width: 16.w),
 
                 // Task content
                 Expanded(
@@ -94,7 +95,7 @@ class TaskItem extends StatelessWidget {
 
                       // Description (if not empty)
                       if (task.description.isNotEmpty) ...[
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4.h),
                         Text(
                           task.description,
                           style:
@@ -117,20 +118,20 @@ class TaskItem extends StatelessWidget {
                         ),
                       ],
 
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.h),
 
                       // Timestamp
                       Row(
                         children: [
                           Icon(
                             Icons.access_time,
-                            size: 14,
+                            size: 14.sp,
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
                                 .withOpacity(0.5),
                           ),
-                          const SizedBox(width: 4),
+                          SizedBox(width: 4.w),
                           Text(
                             _formatTimestamp(task.createdAt),
                             style:
@@ -142,16 +143,16 @@ class TaskItem extends StatelessWidget {
                                     ),
                           ),
                           if (task.updatedAt != task.createdAt) ...[
-                            const SizedBox(width: 8),
+                            SizedBox(width: 8.w),
                             Icon(
                               Icons.edit,
-                              size: 14,
+                              size: 14.sp,
                               color: Theme.of(context)
                                   .colorScheme
                                   .onSurface
                                   .withOpacity(0.5),
                             ),
-                            const SizedBox(width: 4),
+                            SizedBox(width: 4.w),
                             Text(
                               'Updated ${_formatTimestamp(task.updatedAt)}',
                               style: Theme.of(context)
@@ -183,7 +184,7 @@ class TaskItem extends StatelessWidget {
                         .colorScheme
                         .errorContainer
                         .withOpacity(0.3),
-                    padding: const EdgeInsets.all(8),
+                    padding: EdgeInsets.all(8.w),
                   ),
                 ),
               ],
@@ -203,7 +204,7 @@ class TaskItem extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16.r),
         ),
         title: Row(
           children: [
@@ -211,8 +212,8 @@ class TaskItem extends StatelessWidget {
               Icons.delete_outline,
               color: Theme.of(context).colorScheme.error,
             ),
-            const SizedBox(width: 8),
-            const Text('Delete Task'),
+            SizedBox(width: 8.w),
+            Text('Delete Task'),
           ],
         ),
         content: Text(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../providers/todo_provider.dart';
 
 class AddTaskDialog extends StatefulWidget {
@@ -25,11 +26,11 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
   Widget build(BuildContext context) {
     return Dialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(16.r),
       ),
       child: Container(
-        padding: const EdgeInsets.all(24),
-        constraints: const BoxConstraints(maxWidth: 400),
+        padding: EdgeInsets.all(24.w),
+        constraints: BoxConstraints(maxWidth: 400.w),
         child: Form(
           key: _formKey,
           child: Column(
@@ -42,9 +43,9 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                   Icon(
                     Icons.add_task,
                     color: Theme.of(context).colorScheme.primary,
-                    size: 28,
+                    size: 28.sp,
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12.w),
                   Text(
                     'Add New Task',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
@@ -55,7 +56,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                   const Spacer(),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close, size: 20.sp),
                     style: IconButton.styleFrom(
                       backgroundColor:
                           Theme.of(context).colorScheme.surfaceVariant,
@@ -64,7 +65,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                 ],
               ),
 
-              const SizedBox(height: 24),
+              SizedBox(height: 24.h),
 
               // Title field
               TextFormField(
@@ -92,7 +93,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                 autofocus: true,
               ),
 
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
 
               // Description field
               TextFormField(
@@ -115,7 +116,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                 onFieldSubmitted: (_) => _addTask(),
               ),
 
-              const SizedBox(height: 24),
+              SizedBox(height: 24.h),
 
               // Action buttons
               Row(
@@ -124,36 +125,36 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                     child: OutlinedButton(
                       onPressed: () => Navigator.of(context).pop(),
                       style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        padding: EdgeInsets.symmetric(vertical: 16.h),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
                       ),
                       child: const Text('Cancel'),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12.w),
                   Expanded(
                     child: Consumer<TodoProvider>(
                       builder: (context, todoProvider, child) {
                         return FilledButton(
                           onPressed: todoProvider.isLoading ? null : _addTask,
                           style: FilledButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
+                                                      padding: EdgeInsets.symmetric(vertical: 16.h),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
                           ),
                           child: todoProvider.isLoading
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                        Colors.white),
-                                  ),
-                                )
+                                                              ? SizedBox(
+                                    height: 20.h,
+                                    width: 20.w,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.w,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                          Colors.white),
+                                    ),
+                                  )
                               : const Text('Add Task'),
                         );
                       },

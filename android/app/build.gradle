@@ -42,7 +42,7 @@ android {
 
     defaultConfig {
         applicationId "com.example.todo_manager"
-        minSdkVersion "27.0.12077973"
+        minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName

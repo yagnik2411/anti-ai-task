@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../models/task.dart';
 import '../providers/todo_provider.dart';
 import '../services/firebase_service.dart';
@@ -26,17 +27,17 @@ class TaskList extends StatelessWidget {
               children: [
                 Icon(
                   Icons.error_outline,
-                  size: 64,
+                  size: 64.sp,
                   color: Theme.of(context).colorScheme.error,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16.h),
                 Text(
                   'Error loading tasks',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                         color: Theme.of(context).colorScheme.error,
                       ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 Text(
                   snapshot.error.toString(),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -61,10 +62,10 @@ class TaskList extends StatelessWidget {
               children: [
                 Icon(
                   Icons.task_alt,
-                  size: 80,
+                  size: 80.sp,
                   color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16.h),
                 Text(
                   'No tasks yet',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
@@ -75,7 +76,7 @@ class TaskList extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 Text(
                   'Tap the + button to add your first task',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -99,28 +100,28 @@ class TaskList extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Pending tasks section
-              if (pendingTasks.isNotEmpty) ...[
-                _buildSectionHeader(
-                    context, 'Pending Tasks', pendingTasks.length),
-                const SizedBox(height: 8),
-                ...pendingTasks.map((task) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: TaskItem(task: task),
-                    )),
-                const SizedBox(height: 24),
-              ],
+                              // Pending tasks section
+                if (pendingTasks.isNotEmpty) ...[
+                  _buildSectionHeader(
+                      context, 'Pending Tasks', pendingTasks.length),
+                  SizedBox(height: 8.h),
+                  ...pendingTasks.map((task) => Padding(
+                        padding: EdgeInsets.only(bottom: 8.h),
+                        child: TaskItem(task: task),
+                      )),
+                  SizedBox(height: 24.h),
+                ],
 
-              // Completed tasks section
-              if (completedTasks.isNotEmpty) ...[
-                _buildSectionHeader(
-                    context, 'Completed Tasks', completedTasks.length),
-                const SizedBox(height: 8),
-                ...completedTasks.map((task) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: TaskItem(task: task),
-                    )),
-              ],
+                // Completed tasks section
+                if (completedTasks.isNotEmpty) ...[
+                  _buildSectionHeader(
+                      context, 'Completed Tasks', completedTasks.length),
+                  SizedBox(height: 8.h),
+                  ...completedTasks.map((task) => Padding(
+                        padding: EdgeInsets.only(bottom: 8.h),
+                        child: TaskItem(task: task),
+                      )),
+                ],
             ],
           ),
         );
@@ -130,7 +131,7 @@ class TaskList extends StatelessWidget {
 
   Widget _buildSectionHeader(BuildContext context, String title, int count) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
+      padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: Row(
         children: [
           Text(
@@ -140,17 +141,17 @@ class TaskList extends StatelessWidget {
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8.w),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(12.r),
             ),
             child: Text(
               count.toString(),
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 12.sp,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.onPrimaryContainer,
               ),
